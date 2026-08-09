@@ -148,6 +148,14 @@ RSpec.describe Language::Python::Virtualenv, :needs_python do
       f.virtualenv_install_with_resources(using: "python", without: r_a.name,
                                           start_with: r_d.name, end_with: r_b.name)
     end
+
+    describe "#python_major_minor_version" do
+      it "delegates to Language::Python.major_minor_version" do
+        version = instance_double(Version, "version")
+        expect(Language::Python).to receive(:major_minor_version).with("python3").and_return(version)
+        expect(f.python_major_minor_version("python3")).to be(version)
+      end
+    end
   end
 
   describe Language::Python::Virtualenv::Virtualenv do

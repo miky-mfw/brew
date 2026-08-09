@@ -195,6 +195,17 @@ module Language
         venv
       end
 
+      # Returns the major.minor {Version} for the given Python executable,
+      # as a shorthand for `Language::Python.major_minor_version` in the formula DSL.
+      #
+      # @param python [String, Pathname] the Python executable (e.g. `"python3"`)
+      # @return [Version, nil] the major.minor version, or `nil` when the version cannot be determined
+      # @api public
+      sig { params(python: T.any(String, Pathname)).returns(T.nilable(Version)) }
+      def python_major_minor_version(python)
+        Language::Python.major_minor_version(python)
+      end
+
       # Returns true if a formula option for the specified python is currently
       # active or if the specified python is required by the formula. Valid
       # inputs are `"python"`, `"python2"` and `:python3`. Note that
